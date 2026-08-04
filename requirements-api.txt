@@ -1,0 +1,8 @@
+fastapi==0.141.1
+uvicorn[standard]==0.52.1
+SQLAlchemy==2.0.38
+PyMySQL==1.1.1
+cryptography==44.0.1
+bcrypt==4.2.1
+reportlab==4.3.1
+openpyxl==3.1.5

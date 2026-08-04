@@ -1,0 +1,36 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      GST_ENV: production
+      GST_API_HOST: 0.0.0.0
+      GST_API_PORT: 8000
+      GST_DATABASE_URL: ${GST_DATABASE_URL:?Set the Coolify MySQL internal URL}
+      GST_CREATE_DATABASE: "false"
+      GST_ALLOWED_ORIGINS: ${GST_ALLOWED_ORIGINS:?Set the public React application URL}
+      GST_LICENSE_SECRET: ${GST_LICENSE_SECRET:?Set a random secret of at least 32 characters}
+      GST_SESSION_TTL_HOURS: ${GST_SESSION_TTL_HOURS:-10}
+      GST_PUBLIC_APP_URL: ${GST_PUBLIC_APP_URL:?Set the public React application URL}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-}
+      SMTP_FROM_NAME: ${SMTP_FROM_NAME:-GST Billing}
+      SMTP_USE_TLS: ${SMTP_USE_TLS:-true}
+      SMTP_USE_SSL: ${SMTP_USE_SSL:-false}
+    expose:
+      - "8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
